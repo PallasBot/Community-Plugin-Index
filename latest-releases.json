@@ -18,6 +18,12 @@
       "tag": "v0.4.0",
       "version": "0.4.0"
     },
+    "git_watch": {
+      "commit": "eb9de6877cf8c37c1cfc1543a25b86e0e1b0764f",
+      "repository": "https://github.com/Blackish-Red/pallas-plugin-git-watch",
+      "tag": "v0.1.5",
+      "version": "0.1.5"
+    },
     "interact": {
       "commit": "adc605574df4334bdd58419c7b6a96f571d62da0",
       "repository": "https://github.com/TogetsuDo/pallas-community-plugin-interact",
