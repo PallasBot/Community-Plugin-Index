@@ -1,0 +1,41 @@
+{
+  "plugins": {
+    "afdian": {
+      "commit": "3671de7525de7bbccf4116f3f525c844709af214",
+      "repository": "https://github.com/TogetsuDo/pallas-plugin-afdian",
+      "tag": "v0.1.15",
+      "version": "0.1.15"
+    },
+    "bilibili_dynamic": {
+      "commit": "c551f35b981fb0a0683982ee65567a03bf1e5703",
+      "repository": "https://github.com/Blackish-Red/pallas-plugin-bilibili",
+      "tag": "v0.1.19",
+      "version": "0.1.19"
+    },
+    "bull_rush": {
+      "commit": "0ae84517af3386d742a81b1056fcd86a15e672ec",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-bull-rush",
+      "tag": "v0.4.0",
+      "version": "0.4.0"
+    },
+    "interact": {
+      "commit": "adc605574df4334bdd58419c7b6a96f571d62da0",
+      "repository": "https://github.com/TogetsuDo/pallas-community-plugin-interact",
+      "tag": "v0.1.9",
+      "version": "0.1.9"
+    },
+    "memes": {
+      "commit": "22f5c04fc9827f1bd54d3b1632ca4b769357fda8",
+      "repository": "https://github.com/TogetsuDo/pallas-plugin-memes",
+      "tag": "v0.2.11",
+      "version": "0.2.11"
+    },
+    "prts_corpus": {
+      "commit": "8ec9153e67aa1815d79135863ab3516c8860b1b7",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Prts",
+      "tag": "v0.1.2",
+      "version": "0.1.2"
+    }
+  },
+  "schema_version": 2
+}
