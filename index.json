@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11",
-  "description": "Pallas-Bot 社区插件策展索引。提交收录请 PR 至本仓库。",
+  "updated_at": "2026-12-13",
+  "description": "Pallas-Bot 社区插件策展索引。提交收录申请后由维护者审核。",
   "plugins": [
     {
       "id": "interact",

@@ -1,0 +1,37 @@
+name: Community plugin intake preflight
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-plugin-intake-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    if: github.repository == 'PallasBot/community-plugin-index'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate issue form and post fixed feedback
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_API_URL: ${{ github.api_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python tools/process_intake_issue.py

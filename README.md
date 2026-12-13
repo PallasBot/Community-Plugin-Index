@@ -35,28 +35,61 @@ Bot 安装时读取 `index.json`；下表由 CI 根据 JSON 自动生成，请�
 
 控制台安装社区插件时，Bot 会按索引里的仓库地址去拉代码，不会直接从这个仓库下载 zip。
 
-## 提交你的插件
+## 申请收录你的插件
 
-如果你想把自己的插件加入社区插件商店，按这个顺序做：
+如果你想把自己的插件加入社区插件商店：
 
-1. 准备一个公开可访问的插件仓库。
-2. 确认插件目录本身可以作为标准 NoneBot 插件加载。
-3. Fork 本仓，只修改 `index.json`，把你的条目追加到 `plugins` 数组。
-4. 本地运行 `python tools/validate_index.py` 做校验。
-5. 发起 PR，说明插件是做什么的、仓库地址是什么、你自己怎么测过。
+1. 准备一个公开可访问的 GitHub 插件仓库，并确认插件可以作为标准 NoneBot 插件加载。
+2. 在本仓的 Issues 中选择「社区插件收录申请」表单，填写插件信息。
+3. 自动化只做格式预检并回复固定结果，不下载或运行插件代码，也不会自动批准。
+4. 维护者检查 Issue 后，在默认分支手动触发候选工作流，并通过受保护环境的审核门禁。
+5. 工作流会重新读取并校验当前 Issue，只生成仅修改 `index.json` 的草稿 PR；维护者仍需检查和手动合并。
 
-合并后，控制台刷新社区插件列表时就能看到新条目。README 里的插件表会由 CI 自动同步，你不需要手工改。
+收录后，README 里的插件表会由 CI 自动同步，你不需要手工改。
 
-## 已收录插件发版后怎么改索引
+## 已收录插件版本更新（尚未接入 Bot）
 
-插件已在 `plugins` 里之后，发新版本请**改已有条目**，不要再追加一条同 `id`：
+版本 tag 扫描会把已收录仓库的正式版本写入独立快照，但 **当前 Bot 尚未消费该快照**。在 Bot 消费端完成并启用前，它不能替代现有版本索引 PR 流程；作者仍需按当前流程提交版本 PR（现有手动发版工作流仅覆盖 `memes`）。
 
-1. 在插件仓打好 `vX.Y.Z` tag，并保证 `CHANGELOG.md` 已归档。
-2. Fork 本仓，只改 `index.json`：把对应 `id` 的 `version` 改成 `X.Y.Z`（无 `v` 前缀），并更新根级 `updated_at`。
-3. 运行 `python tools/validate_index.py`。
-4. 提 PR，说明升到哪个版本、对应 tag。
+1. 插件仓创建指向发布 commit 的签名 annotated tag，名称严格为 `vX.Y.Z`。GitHub Release 页面不是版本来源，也不是必需项。
+2. 定时任务分页读取 tag，排除预发布版本；只接受 GitHub API 标记为 `verified: true`、`reason: valid` 的签名 tag。
+3. 在 tag 固定的 commit 上静态核对版本声明与 `CHANGELOG.md`，通过后写入独立 `results` 分支的 `latest-releases.json`；不会改动 `index.json`，也不会导入或执行插件代码。
 
-商店展示的版本号以本仓 `version` 为准；`ref` 为 `main` 时重装虽可拉到新代码，卡片版本仍须你更新索引。更完整的作者步骤见 [写社区插件并上架 · 发版后同步索引](https://github.com/PallasBot/Pallas-Bot/blob/dev/docs/guide/community-plugin-author.md#步骤-6发版后同步索引)。
+首次至少有一个仓库通过完整校验后，预期快照地址为 [`results/latest-releases.json`](https://raw.githubusercontent.com/PallasBot/community-plugin-index/results/latest-releases.json)，内容形如：
+
+```json
+{
+  "schema_version": 2,
+  "plugins": {
+    "example": {
+      "repository": "https://github.com/ORG/example-plugin",
+      "version": "1.2.3",
+      "tag": "v1.2.3",
+      "commit": "完整的 40 位 commit SHA"
+    }
+  }
+}
+```
+
+每条快照都带上 GitHub API 验证后的 canonical `repository` URL；降级与 tag 移动检查只在同一仓库身份内比较。旧 `schema_version: 1` 条目没有仓库身份，会被视为未验证并重新发现，不会绑定到当前同 ID 插件；若无法从可信 tag 重新发现，旧条目不会进入迁移后的快照。索引仓库地址变更时不继承旧版本/commit；若 API 返回的 canonical 仓库与索引 URL 不一致，该插件会阻断并要求维护者审核更新索引。
+
+`community-index.entry.json`、`pyproject.toml` 的 `[project].version`，以及插件 `PluginMetadata.extra.version` 中出现的静态版本声明必须彼此一致并与 tag 版本相同；`CHANGELOG.md` 必须含对应版本标题。`index.json` 中的 `version` 是最低审核基线，快照版本不得低于它或已发布快照。
+
+静态检查只识别可直接从源码 AST 确认的声明和部分直接写入；不导入或执行插件代码，但不能穷尽别名、反射、间接调用或外部代码引发的运行时变化。因此它不保证运行态版本一致，也不构成沙箱或代码安全审查。
+
+同一版本 tag 必须继续指向已发布的 commit；tag 删除、改指其他 commit、签名无效、静态版本冲突、CHANGELOG 不匹配、递归 tree 截断或 API 响应超限时，保留该仓上次快照并报告错误，不阻断其他插件的有效更新。单仓没有稳定 `vX.Y.Z` tag 时报告提示。首次扫描至少有一个仓通过全部校验时，会发布仅含通过仓的快照；失败仓不写入，并报告明确错误。部分成功不等于全成功：只要有仓报错，工作流仍以失败状态结束。首次扫描若没有任何通过校验的仓且存在错误，不写入空快照；已有快照时，异常仓保留旧记录，同时仍可更新其他通过校验的仓。
+
+截至本次九仓只读复核，仍有三个仓库需要修复后才能全量通过：`git_watch` 的 `community-index.entry.json` 与 `PluginMetadata.extra.version` 冲突；`song_challenge` 的版本 tag 未签名；`skland` 的 tag 签名身份未获 GitHub 验证，且 `PluginMetadata.extra.version` 与 `pyproject.toml` / `CHANGELOG.md` 版本冲突。
+
+schema v2 只保存 commit，不保存 annotated tag object SHA。因此，若同版本 tag 被重新签名，只要 GitHub 对当前 tag 明确返回有效签名且其 commit 与旧快照相同，就接受该签名更新；无法区分签名/注释对象是否变化。若 commit 改变则一律拒绝。快照契约见 [`schema/latest-releases.schema.json`](schema/latest-releases.schema.json)。
+
+## 自动化启用说明
+
+- Issue 表单和预检工作流需先合并到默认分支；预检使用仓库自带的 `GITHUB_TOKEN`，仅请求 `issues: write`。
+- 收录候选工作流默认关闭。启用前须创建 `community-plugin-intake-approval` 环境并配置维护者为 required reviewers、禁止发起者自我批准；确认 Actions 可用 `contents: write`、`issues: read`、`pull-requests: write`，并允许 GitHub Actions 创建 PR 后，再设置仓库变量 `COMMUNITY_PLUGIN_INTAKE_ENABLED=true`。维护者从 `main` 手动运行 `Approve community plugin intake` 并填写 Issue 编号；获环境批准后，工作流才读取 Issue 并创建草稿 PR。工作流不会自动合并。由 `GITHUB_TOKEN` 创建的 PR，其 `pull_request` 检查可能处于待批准状态，需有写权限的维护者在 PR 页面批准工作流运行。
+- 定时扫描需在默认分支启用 GitHub Actions，并允许工作流使用 `contents: write` 创建或更新 `results` 分支；保护规则也必须允许工作流直接更新该分支。还须配置可读取已收录公开仓库的只读机密 `COMMUNITY_PLUGIN_READ_TOKEN`；缺失时扫描会在 API 调用前失败，不退回匿名额度。单仓 API 错误会被报告并保留该仓前次结果。
+- 快照首次生成前，`results` 分支 URL 尚不可用；需在工作流合并后等待定时运行或手动运行 `Discover verified plugin version tags`。Bot 消费端未部署前，不能依赖该快照实现版本自动更新。
+- GitHub 可能延迟定时任务；公开仓库 60 天没有活动时，GitHub 会自动停用定时工作流。
 
 ## 收录要求
 
