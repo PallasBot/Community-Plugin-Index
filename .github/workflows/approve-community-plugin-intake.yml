@@ -1,0 +1,54 @@
+name: Approve community plugin intake
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Open intake Issue number to review
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-plugin-intake-approval
+  cancel-in-progress: false
+
+jobs:
+  create-candidate:
+    if: >-
+      github.repository == 'PallasBot/community-plugin-index' &&
+      github.ref == 'refs/heads/main' &&
+      vars.COMMUNITY_PLUGIN_INTAKE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: community-plugin-intake-approval
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate the trusted main index
+        run: python tools/validate_index.py
+
+      - name: Revalidate the current Issue and create a draft index PR
+        env:
+          GITHUB_API_URL: ${{ github.api_url }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+        run: python -m tools.create_intake_pr

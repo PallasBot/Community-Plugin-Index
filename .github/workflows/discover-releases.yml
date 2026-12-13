@@ -1,0 +1,40 @@
+name: Discover verified plugin version tags
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-release-snapshot
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.repository == 'PallasBot/community-plugin-index' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate approved index
+        run: python tools/validate_index.py
+
+      - name: Discover and publish latest verified tags
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_PUBLIC_READ_TOKEN: ${{ secrets.COMMUNITY_PLUGIN_READ_TOKEN }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: python tools/discover_releases.py

@@ -1,0 +1,80 @@
+name: 社区插件收录申请
+description: 申请加入社区插件索引；最终收录由维护者人工审核。
+title: "社区插件收录申请"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后会进行格式预检，不会自动批准、下载或运行插件。维护者审核后可触发候选索引 PR。
+        已收录插件的版本快照尚未接入 Bot；在消费端启用前，作者仍需按当前流程提交版本索引 PR。
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub 仓库 URL
+      description: 公开的插件 GitHub 仓库，例如 https://github.com/owner/pallas-plugin-example
+      placeholder: https://github.com/owner/pallas-plugin-example
+    validations:
+      required: true
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 插件 ID
+      description: 小写字母开头，仅使用小写字母、数字和下划线。
+      placeholder: example_plugin
+    validations:
+      required: true
+  - type: input
+    id: plugin_name
+    attributes:
+      label: 插件名称
+      placeholder: 示例插件
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 一句话说明
+      description: 简明说明插件用途，不要粘贴密钥或其他敏感信息。
+      placeholder: 为 Pallas-Bot 提供……
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 作者 / 组织
+      description: GitHub 用户名或组织名。
+      placeholder: example
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: 默认分支
+      description: 插件仓库的默认分支名称。
+      placeholder: main
+    validations:
+      required: true
+  - type: input
+    id: min_pallas_version
+    attributes:
+      label: 最低 Pallas-Bot 版本
+      description: 使用 X.Y.Z 格式，例如 4.0.0。
+      placeholder: 4.0.0
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 当前插件版本
+      description: 初始索引版本，使用 X.Y.Z 格式，例如 0.1.0。
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: plugin_directory
+    attributes:
+      label: 插件目录
+      description: 相对仓库根目录的插件目录；仓库根目录为插件目录时填写点号。
+      placeholder: .
+    validations:
+      required: true
