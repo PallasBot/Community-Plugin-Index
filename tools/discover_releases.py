@@ -1,4 +1,4 @@
-"""发现已收录仓库中经 GitHub 验证的正式版本 tag，并发布只读快照。"""
+"""发现已收录仓库中经 GitHub 检查的正式版本 tag，并发布只读快照。"""
 
 from __future__ import annotations
 
@@ -204,7 +204,7 @@ def validate_snapshot(value: object) -> dict:
     return value
 
 
-def resolve_verified_tag(api: GitHub, repo: str, tag: str) -> tuple[str, str]:
+def resolve_accepted_tag(api: GitHub, repo: str, tag: str) -> tuple[str, str]:
     if not tag.startswith("v"):
         raise ValueError("Git tag 必须使用 vX.Y.Z")
     semver(tag[1:])
@@ -230,21 +230,26 @@ def resolve_verified_tag(api: GitHub, repo: str, tag: str) -> tuple[str, str]:
         if isinstance(reason, str) and re.fullmatch(r"[a-z_]{1,64}", reason)
         else "missing"
     )
-    if (
-        not isinstance(verification, dict)
-        or verification.get("verified") is not True
-        or reason != "valid"
+    verified = verification.get("verified") if isinstance(verification, dict) else None
+    if not (
+        (verified is True and reason == "valid")
+        or (verified is False and reason == "unsigned")
     ):
         raise ValueError(
             f"tag signature is not verified by GitHub (reason: {reason_label})"
         )
-    if (
-        not isinstance(verification.get("signature"), str)
-        or not verification["signature"]
-        or not isinstance(verification.get("payload"), str)
-        or not verification["payload"]
-    ):
-        raise ValueError("GitHub tag verification response lacks signature or payload")
+    if reason == "valid":
+        if (
+            not isinstance(verification.get("signature"), str)
+            or not verification["signature"]
+            or not isinstance(verification.get("payload"), str)
+            or not verification["payload"]
+        ):
+            raise ValueError(
+                "GitHub tag verification response lacks signature or payload"
+            )
+    elif verification.get("signature") not in (None, ""):
+        raise ValueError("GitHub classified a signed tag as unsigned")
     obj = annotated.get("object")
     if (
         not isinstance(obj, dict)
@@ -268,8 +273,8 @@ def resolve_verified_tag(api: GitHub, repo: str, tag: str) -> tuple[str, str]:
 
 
 def resolve_tag_commit(api: GitHub, repo: str, tag: str) -> str:
-    """兼容调用方，返回经 GitHub 验签的 annotated tag commit。"""
-    return resolve_verified_tag(api, repo, tag)[0]
+    """兼容调用方，返回通过 GitHub tag verification policy 的 commit。"""
+    return resolve_accepted_tag(api, repo, tag)[0]
 
 
 def index_plugins(index: object) -> list[dict]:
@@ -594,7 +599,7 @@ def resolve_listed_tag(
     tag: str,
 ) -> tuple[str, str]:
     if tag not in resolved:
-        commit, tree_sha = resolve_verified_tag(api, repo, tag)
+        commit, tree_sha = resolve_accepted_tag(api, repo, tag)
         if tags.get(tag) != commit:
             raise ValueError("tag moved during discovery")
         resolved[tag] = (commit, tree_sha)
@@ -694,9 +699,9 @@ def discover_releases(
             )
             previous_release = None
         retained_message = (
-            "previous verified record retained"
+            "previous release record retained"
             if previous_release is not None
-            else "no verified record published"
+            else "no release record published"
         )
 
         try:
@@ -827,7 +832,7 @@ def publish_results(
         require_main(api, expected_main_sha)
     content = json.dumps(snapshot, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     payload = {
-        "message": "chore: publish verified tag snapshot",
+        "message": "chore: publish plugin tag snapshot",
         "content": base64.b64encode(content.encode()).decode(),
         "branch": RESULT_BRANCH,
     }

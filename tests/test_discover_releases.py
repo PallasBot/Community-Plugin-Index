@@ -133,7 +133,7 @@ class TagAPI:
             "verified": verified,
             "reason": reason,
             "signature": "signed payload" if reason != "unsigned" else None,
-            "payload": "tag payload",
+            "payload": "tag payload" if reason != "unsigned" else None,
         }
         self.fail_path = None
         self.tags_by_page = {1: []}
@@ -257,7 +257,7 @@ class TagAPI:
 
 
 class DiscoverReleasesTests(unittest.TestCase):
-    def test_verified_tag_and_static_metadata_are_discovered_without_release_api(self):
+    def test_signed_tag_and_static_metadata_are_discovered_without_release_api(self):
         api = TagAPI()
         result, issues = discover_releases(plugin_index(), None, api)
 
@@ -265,15 +265,23 @@ class DiscoverReleasesTests(unittest.TestCase):
         self.assertEqual(issues, [])
         self.assertFalse(any("/releases/" in path for _, path, _ in api.calls))
 
-    def test_unsigned_tag_is_rejected_and_previous_record_is_retained(self):
+    def test_unsigned_annotated_tag_is_accepted(self):
         api = TagAPI(verified=False, reason="unsigned")
-        previous = published()
 
-        result, issues = discover_releases(plugin_index(), previous, api)
+        result, issues = discover_releases(plugin_index(), None, api)
 
-        self.assertEqual(result, previous)
+        self.assertEqual(result, published())
+        self.assertEqual(issues, [])
+
+    def test_unsigned_reason_with_signature_is_rejected(self):
+        api = TagAPI(verified=False, reason="unsigned")
+        api.verification["signature"] = "unexpected signature"
+
+        result, issues = discover_releases(plugin_index(), None, api)
+
+        self.assertEqual(result, {"schema_version": 2, "plugins": {}})
         self.assertTrue(
-            any("tag signature is not verified" in issue for issue in issues)
+            any("classified a signed tag as unsigned" in issue for issue in issues)
         )
 
     def test_signature_text_without_github_verification_is_rejected(self):
@@ -428,6 +436,16 @@ class DiscoverReleasesTests(unittest.TestCase):
             any("previously published tag was moved" in issue for issue in issues)
         )
 
+    def test_tag_moved_after_listing_is_rejected(self):
+        api = TagAPI()
+        api.tags_by_page[1][0]["commit"]["sha"] = OTHER_SHA
+        previous = published()
+
+        result, issues = discover_releases(plugin_index(), previous, api)
+
+        self.assertEqual(result, previous)
+        self.assertTrue(any("tag moved during discovery" in issue for issue in issues))
+
     def test_tag_pagination_scans_past_one_hundred_entries(self):
         api = TagAPI(version="1.3.0")
         api.tags_by_page = {
@@ -558,7 +576,7 @@ class DiscoverReleasesTests(unittest.TestCase):
         self.assertEqual(api_failure(NotFound("missing")), "HTTP 404")
         self.assertEqual(api_failure(ValueError("bad payload")), "ValueError")
 
-    def test_tag_resolution_returns_a_verified_full_commit_sha(self):
+    def test_tag_resolution_returns_an_accepted_full_commit_sha(self):
         api = API()
         self.assertEqual(resolve_tag_commit(api, "owner/plugin", "v1.2.0"), SHA)
 
@@ -588,6 +606,19 @@ class DiscoverReleasesTests(unittest.TestCase):
         self.assertEqual(
             resolve_tag_commit(AnnotatedAPI(), "owner/plugin", "v1.2.0"), SHA
         )
+
+    def test_lightweight_tag_is_rejected(self):
+        class LightweightAPI(API):
+            def request(self, method, path, data=None):
+                if path == "repos/owner/plugin/git/ref/tags/v1.2.0":
+                    return {
+                        "ref": "refs/tags/v1.2.0",
+                        "object": {"type": "commit", "sha": SHA},
+                    }
+                return super().request(method, path, data)
+
+        with self.assertRaisesRegex(ValueError, "annotated tag"):
+            resolve_tag_commit(LightweightAPI(), "owner/plugin", "v1.2.0")
 
     def test_discovery_is_stable_and_keeps_the_commit_sha(self):
         api = API()
@@ -780,7 +811,7 @@ class DiscoverReleasesTests(unittest.TestCase):
         self.assertEqual(writes[0][2]["sha"], "c" * 40)
         self.assertEqual(api.results, published())
 
-    def test_refresh_migrates_legacy_snapshot_from_a_verified_tag_once(self):
+    def test_refresh_migrates_legacy_snapshot_from_an_accepted_tag_once(self):
         api = API()
         api.results = legacy_published(sha=OTHER_SHA)
         api.results_blob_sha = "c" * 40
@@ -1044,7 +1075,7 @@ class DiscoverReleasesTests(unittest.TestCase):
         self.assertTrue(any(issue.startswith("error: sample:") for issue in issues))
         self.assertFalse(any(method in {"POST", "PUT"} for method, _, _ in api.calls))
 
-    def test_first_scan_publishes_only_verified_repositories_despite_errors(self):
+    def test_first_scan_publishes_only_accepted_repositories_despite_errors(self):
         class PartialAPI(API):
             def request(self, method, path, data=None):
                 if path == "repos/owner/unsupported":
