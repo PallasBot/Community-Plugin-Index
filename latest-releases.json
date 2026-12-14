@@ -2,7 +2,7 @@
   "plugins": {
     "afdian": {
       "commit": "3671de7525de7bbccf4116f3f525c844709af214",
-      "repository": "https://github.com/TogetsuDo/pallas-plugin-afdian",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Afdian",
       "tag": "v0.1.15",
       "version": "0.1.15"
     },
@@ -14,7 +14,7 @@
     },
     "bull_rush": {
       "commit": "0ae84517af3386d742a81b1056fcd86a15e672ec",
-      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-bull-rush",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Bull-Rush",
       "tag": "v0.4.0",
       "version": "0.4.0"
     },
@@ -26,13 +26,13 @@
     },
     "interact": {
       "commit": "adc605574df4334bdd58419c7b6a96f571d62da0",
-      "repository": "https://github.com/TogetsuDo/pallas-community-plugin-interact",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Interact",
       "tag": "v0.1.9",
       "version": "0.1.9"
     },
     "memes": {
       "commit": "22f5c04fc9827f1bd54d3b1632ca4b769357fda8",
-      "repository": "https://github.com/TogetsuDo/pallas-plugin-memes",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes",
       "tag": "v0.2.11",
       "version": "0.2.11"
     },
