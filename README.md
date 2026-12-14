@@ -41,9 +41,9 @@ Pallas-Bot 安装插件时，会从索引指定的 GitHub 仓库获取代码，�
 
 ## 版本快照
 
-每日扫描已收录仓库的正式版本 tag。快照仅接受 GitHub 验证有效的签名 annotated tag `vX.Y.Z`，并静态核对 tag 对应提交中的版本声明与 tag 一致、根目录 `CHANGELOG.md` 含对应版本标题；版本不得低于索引基线或已发布快照。通过校验的版本写入 [`latest-releases.json`](https://raw.githubusercontent.com/PallasBot/community-plugin-index/results/latest-releases.json)。支持版本快照的 Bot 可用它展示已验证版本；尚未升级的 Bot 仍显示索引版本。安装仍按 `ref` 获取代码，不会固定到快照中的 tag 或 commit。
+每日扫描已收录仓库的正式版本 tag。快照接受 GitHub 验证有效的签名 annotated tag（`verified: true`、`reason: valid`），以及 GitHub 明确标记为未签名的 annotated tag（`verified: false`、`reason: unsigned`），tag 名称为 `vX.Y.Z`；其他签名验证结果均拒绝，lightweight tag 不接受。扫描还会静态核对 tag 对应提交中的版本声明与 tag 一致、根目录 `CHANGELOG.md` 含对应版本标题；版本不得低于索引基线或已发布快照。通过校验的版本写入 [`latest-releases.json`](https://raw.githubusercontent.com/PallasBot/community-plugin-index/results/latest-releases.json)。Bot 消费端可用快照展示版本，但 schema v2 没有签名状态字段，不能据此声称每条 tag 都已签名或验签。安装仍按 `ref` 获取代码，不会固定到快照中的 tag 或 commit。
 
-扫描未通过的插件会保留同仓库的已验证快照；仓库身份变更或无法确认时不会继承旧记录。其他通过校验的插件仍可更新；只要存在失败项，本次扫描仍会标记为失败。
+扫描未通过的插件会保留同仓库的旧版本记录；仓库身份变更或无法确认时不会继承旧记录。其他通过校验的插件仍可更新；只要存在失败项，本次扫描仍会标记为失败。
 
 维护者需启用 Actions 并配置只读 `COMMUNITY_PLUGIN_READ_TOKEN`；首次成功发布前快照链接不可用。收录工作流另需配置 `community-plugin-intake-approval` 审批环境，并设置仓库变量 `COMMUNITY_PLUGIN_INTAKE_ENABLED=true`。
 

@@ -64,7 +64,7 @@ class WorkflowSecurityTests(unittest.TestCase):
 
     def test_release_publisher_is_main_only_and_uses_a_separate_results_branch(self):
         workflow = (ROOT / ".github/workflows/discover-releases.yml").read_text()
-        self.assertIn("name: Discover verified plugin version tags", workflow)
+        self.assertIn("name: Discover plugin version tags", workflow)
         self.assertIn("schedule:", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)

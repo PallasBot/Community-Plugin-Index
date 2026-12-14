@@ -1,4 +1,4 @@
-name: Discover verified plugin version tags
+name: Discover plugin version tags
 
 on:
   schedule:
@@ -32,7 +32,7 @@ jobs:
       - name: Validate approved index
         run: python tools/validate_index.py
 
-      - name: Discover and publish latest verified tags
+      - name: Discover and publish latest plugin versions
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_PUBLIC_READ_TOKEN: ${{ secrets.COMMUNITY_PLUGIN_READ_TOKEN }}
