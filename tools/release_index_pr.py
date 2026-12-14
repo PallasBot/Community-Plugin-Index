@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 CENTRAL = "PallasBot/community-plugin-index"
-PILOT = {"memes": "TogetsuDo/pallas-plugin-memes"}
+PILOT = {"memes": "TogetsuDo/Pallas-Plugin-Memes"}
 SEMVER = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 ROOT = Path(__file__).resolve().parents[1]

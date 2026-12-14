@@ -45,7 +45,7 @@ def content(text):
 
 
 def release_api(tag_type="commit", ref="refs/tags/v0.3.0", version="0.3.0"):
-    root = "TogetsuDo/pallas-plugin-memes"
+    root = "TogetsuDo/Pallas-Plugin-Memes"
     responses = {
         (
             "GET",
@@ -140,7 +140,7 @@ class MainAPI:
 
     def request(self, method, path, data=None):
         self.calls.append((method, path, data))
-        source = "TogetsuDo/pallas-plugin-memes"
+        source = "TogetsuDo/Pallas-Plugin-Memes"
         if path.endswith("/contents/index.json?ref=" + self.main_sha):
             return {**content(json.dumps(self.index)), "sha": self.index_sha}
         if path.endswith("/git/ref/tags/v0.3.0"):
@@ -509,7 +509,7 @@ class ReleaseIndexPRTests(unittest.TestCase):
         ]
         self.assertEqual(len(tag_refs), 2)
         self.assertIn(
-            f"repos/TogetsuDo/pallas-plugin-memes/git/tags/{'c' * 40}",
+            f"repos/TogetsuDo/Pallas-Plugin-Memes/git/tags/{'c' * 40}",
             [path for _, path, _ in api.calls],
         )
         self.assertTrue(
@@ -773,15 +773,15 @@ class ReleaseIndexPRTests(unittest.TestCase):
         for kind in ("commit", "tag"):
             api = release_api(kind)
             commit = resolve_tag_commit(
-                api, "TogetsuDo/pallas-plugin-memes", "0.3.0", "v0.3.0"
+                api, "TogetsuDo/Pallas-Plugin-Memes", "0.3.0", "v0.3.0"
             )
             self.assertEqual(commit, SHA)
-            validate_release(api, "TogetsuDo/pallas-plugin-memes", SHA, "0.3.0")
+            validate_release(api, "TogetsuDo/Pallas-Plugin-Memes", SHA, "0.3.0")
 
     def test_wrong_ref_or_type_and_annotated_cycle_rejected(self):
         api = release_api("tree")
         with self.assertRaises(ValueError):
-            resolve_tag_commit(api, "TogetsuDo/pallas-plugin-memes", "0.3.0", "v0.3.0")
+            resolve_tag_commit(api, "TogetsuDo/Pallas-Plugin-Memes", "0.3.0", "v0.3.0")
 
     def test_metadata_ast_requires_single_explicit_literal_declaration(self):
         good = (
@@ -808,15 +808,15 @@ class ReleaseIndexPRTests(unittest.TestCase):
                 metadata_version(source)
         api = release_api("tag")
         api.responses[
-            ("GET", f"repos/TogetsuDo/pallas-plugin-memes/git/tags/{TAG_SHA}")
+            ("GET", f"repos/TogetsuDo/Pallas-Plugin-Memes/git/tags/{TAG_SHA}")
         ] = {"object": {"type": "tag", "sha": TAG_SHA}}
         with self.assertRaises(ValueError):
-            resolve_tag_commit(api, "TogetsuDo/pallas-plugin-memes", "0.3.0", "v0.3.0")
+            resolve_tag_commit(api, "TogetsuDo/Pallas-Plugin-Memes", "0.3.0", "v0.3.0")
 
     def test_repository_url_rejects_abnormal_path_or_origin(self):
         self.assertEqual(
-            github_repo("https://github.com/TogetsuDo/pallas-plugin-memes.git"),
-            "TogetsuDo/pallas-plugin-memes",
+            github_repo("https://github.com/TogetsuDo/Pallas-Plugin-Memes.git"),
+            "TogetsuDo/Pallas-Plugin-Memes",
         )
         for url in (
             "https://github.com.evil/a/b",
@@ -828,21 +828,21 @@ class ReleaseIndexPRTests(unittest.TestCase):
                 github_repo(url)
         api = release_api()
         api.responses[
-            ("GET", "repos/TogetsuDo/pallas-plugin-memes/git/ref/tags/v0.3.0")
+            ("GET", "repos/TogetsuDo/Pallas-Plugin-Memes/git/ref/tags/v0.3.0")
         ]["ref"] = "refs/tags/other"
         with self.assertRaises(ValueError):
-            resolve_tag_commit(api, "TogetsuDo/pallas-plugin-memes", "0.3.0", "v0.3.0")
+            resolve_tag_commit(api, "TogetsuDo/Pallas-Plugin-Memes", "0.3.0", "v0.3.0")
 
     def test_all_release_metadata_versions_must_match(self):
         api = release_api()
         api.responses[
             (
                 "GET",
-                "repos/TogetsuDo/pallas-plugin-memes/contents/__init__.py?ref=" + SHA,
+                "repos/TogetsuDo/Pallas-Plugin-Memes/contents/__init__.py?ref=" + SHA,
             )
         ] = content("__plugin_meta__ = PluginMetadata(extra={'version': '0.3.1'})")
         with self.assertRaises(ValueError):
-            validate_release(api, "TogetsuDo/pallas-plugin-memes", SHA, "0.3.0")
+            validate_release(api, "TogetsuDo/Pallas-Plugin-Memes", SHA, "0.3.0")
 
     def test_upgrade_changes_only_version_and_date(self):
         index = {
@@ -851,7 +851,7 @@ class ReleaseIndexPRTests(unittest.TestCase):
                 {
                     "id": "memes",
                     "version": "0.2.11",
-                    "repository": "https://github.com/TogetsuDo/pallas-plugin-memes.git",
+                    "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes.git",
                     "ref": "main",
                     "name": "x",
                 },
@@ -865,7 +865,7 @@ class ReleaseIndexPRTests(unittest.TestCase):
             {
                 "id": "memes",
                 "version": "0.3.0",
-                "repository": "https://github.com/TogetsuDo/pallas-plugin-memes.git",
+                "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes.git",
                 "ref": "main",
                 "name": "x",
             },
@@ -879,7 +879,7 @@ class ReleaseIndexPRTests(unittest.TestCase):
                 {
                     "id": "memes",
                     "version": "0.2.11",
-                    "repository": "https://github.com/TogetsuDo/pallas-plugin-memes.git",
+                    "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes.git",
                 }
             ],
         }
@@ -901,7 +901,7 @@ class ReleaseIndexPRTests(unittest.TestCase):
                 {
                     "id": "memes",
                     "version": "0.2.11",
-                    "repository": "https://github.com/TogetsuDo/pallas-plugin-memes.git",
+                    "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes.git",
                 }
             ]
         }

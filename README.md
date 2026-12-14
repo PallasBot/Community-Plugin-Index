@@ -9,12 +9,12 @@
 <!-- PLUGIN_LIST_START -->
 | 名称 | ID | 作者 | 说明 |
 | --- | --- | --- | --- |
-| [牛牛互动](https://github.com/TogetsuDo/pallas-community-plugin-interact) | `interact` | [@TogetsuDo](https://github.com/TogetsuDo) | 名片点赞、戳一戳回图、群主头衔与刷屏管理。社区插件开发示范。 |
-| [牛牛爱发电](https://github.com/TogetsuDo/pallas-plugin-afdian) | `afdian` | [@TogetsuDo](https://github.com/TogetsuDo) | 通过爱发电为画画等功能提供可选额外额度与群共享额度。 |
-| [牛牛表情](https://github.com/TogetsuDo/pallas-plugin-memes) | `memes` | [@TogetsuDo](https://github.com/TogetsuDo) | 对接 meme-generator-rs，制作各种沙雕表情包。 |
+| [牛牛互动](https://github.com/TogetsuDo/Pallas-Plugin-Interact) | `interact` | [@TogetsuDo](https://github.com/TogetsuDo) | 名片点赞、戳一戳回图、群主头衔与刷屏管理。社区插件开发示范。 |
+| [牛牛爱发电](https://github.com/TogetsuDo/Pallas-Plugin-Afdian) | `afdian` | [@TogetsuDo](https://github.com/TogetsuDo) | 通过爱发电为画画等功能提供可选额外额度与群共享额度。 |
+| [牛牛表情](https://github.com/TogetsuDo/Pallas-Plugin-Memes) | `memes` | [@TogetsuDo](https://github.com/TogetsuDo) | 对接 meme-generator-rs，制作各种沙雕表情包。 |
 | [Git 监控](https://github.com/Blackish-Red/pallas-plugin-git-watch) | `git_watch` | [@Blackish-Red](https://github.com/Blackish-Red) | 定时轮询 GitHub，向指定群或好友推送仓库 Commit / Release 更新；预置 Pallas-Bot 与 WebUI。 |
 | [明日方舟B站动态](https://github.com/Blackish-Red/pallas-plugin-bilibili) | `bilibili_dynamic` | [@Blackish-Red](https://github.com/Blackish-Red) | 订阅明日方舟官方 B站动态并推送到当前群。 |
-| [牛牛冲击](https://github.com/TogetsuDo/Pallas-Plugin-bull-rush) | `bull_rush` | [@TogetsuDo](https://github.com/TogetsuDo) | 帕拉斯发起冲击，回应者随机承受牛角或源石法术。 |
+| [牛牛冲击](https://github.com/TogetsuDo/Pallas-Plugin-Bull-Rush) | `bull_rush` | [@TogetsuDo](https://github.com/TogetsuDo) | 帕拉斯发起冲击，回应者随机承受牛角或源石法术。 |
 | [推歌挑战](https://github.com/hoshinoick811/pallas-plugin-song-challenge) | `song_challenge` | [@hoshinoick811](https://github.com/hoshinoick811) | 30 天推歌挑战：群友按每日主题投稿歌曲，牛牛每天定时汇总推送。 |
 | [森空岛](https://github.com/PallasBot/pallas-plugin-skland) | `skland` | [@TogetsuDo](https://github.com/TogetsuDo) | 通过森空岛查询明日方舟与终末地游戏数据（角色卡片、签到、肉鸽、抽卡记录）。 |
 | [PRTS 语料](https://github.com/TogetsuDo/Pallas-Plugin-Prts) | `prts_corpus` | [@TogetsuDo](https://github.com/TogetsuDo) | 按需下载并检索 PRTS.chat 的明日方舟与终末地资料，为 LLM 提供带行号引用的原文检索。 |
