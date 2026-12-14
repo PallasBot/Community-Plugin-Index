@@ -23,10 +23,40 @@ SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 PLUGIN_ID_RE = re.compile(r"[a-z][a-z0-9_]{0,63}\Z")
 SEMVER_RE = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+MAX_ERROR_BODY_BYTES = 4096
 MAX_SOURCE_FILE_BYTES = 512 * 1024
 MAX_STATIC_BYTES = 4 * 1024 * 1024
 MAX_INIT_FILES = 200
 MAX_TAG_PAGES = 100
+
+
+def http_error_detail(exc: HTTPError) -> str:
+    details: list[str] = []
+    for header, label in (
+        ("X-RateLimit-Remaining", "remaining"),
+        ("X-RateLimit-Reset", "reset"),
+        ("Retry-After", "retry-after"),
+        ("X-Accepted-GitHub-Permissions", "accepted-permissions"),
+        ("X-OAuth-Scopes", "oauth-scopes"),
+    ):
+        value = (exc.headers.get(header) or "").strip()
+        if value:
+            details.append(f"{label}={value}")
+    try:
+        raw = exc.read(MAX_ERROR_BODY_BYTES)
+    except OSError:
+        raw = b""
+    if raw:
+        try:
+            payload = json.loads(raw)
+        except (UnicodeDecodeError, ValueError):
+            message = raw.decode(errors="replace")
+        else:
+            message = payload.get("message", "") if isinstance(payload, dict) else ""
+        message = " ".join(str(message).split())[:300]
+        if message:
+            details.append(f"message={message}")
+    return f"; {'; '.join(details)}" if details else ""
 
 
 class NotFound(RuntimeError):
@@ -94,7 +124,9 @@ class GitHub:
         except HTTPError as exc:
             if exc.code == 404:
                 raise NotFound(path) from exc
-            raise RuntimeError(f"GitHub API request failed (HTTP {exc.code})") from exc
+            raise RuntimeError(
+                f"GitHub API request failed (HTTP {exc.code}){http_error_detail(exc)}"
+            ) from exc
         if len(raw) > MAX_RESPONSE_BYTES:
             raise RuntimeError("GitHub API response exceeds the size limit")
         return json.loads(raw) if raw else None
