@@ -645,8 +645,10 @@ def discover_tag_release(
 def api_failure(exc: Exception) -> str:
     if isinstance(exc, NotFound):
         return "HTTP 404"
-    status = re.search(r"\bHTTP ([1-5][0-9]{2})\b", str(exc))
-    return f"HTTP {status.group(1)}" if status else type(exc).__name__
+    message = str(exc)
+    return (
+        message if re.search(r"\bHTTP [1-5][0-9]{2}\b", message) else type(exc).__name__
+    )
 
 
 def discover_releases(

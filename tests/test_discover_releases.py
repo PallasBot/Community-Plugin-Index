@@ -13,6 +13,7 @@ from tools.discover_releases import (
     FixedGitHubRedirectHandler,
     GitHub,
     NotFound,
+    api_failure,
     discover_releases,
     refresh_results,
     resolve_tag_commit,
@@ -550,6 +551,12 @@ class DiscoverReleasesTests(unittest.TestCase):
             ),
         ):
             api.request("GET", "repos/owner/plugin")
+
+    def test_api_failure_preserves_http_detail(self):
+        detail = "GitHub API request failed (HTTP 403); message=API rate limit exceeded"
+        self.assertEqual(api_failure(RuntimeError(detail)), detail)
+        self.assertEqual(api_failure(NotFound("missing")), "HTTP 404")
+        self.assertEqual(api_failure(ValueError("bad payload")), "ValueError")
 
     def test_tag_resolution_returns_a_verified_full_commit_sha(self):
         api = API()
