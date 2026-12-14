@@ -1,9 +1,11 @@
 import base64
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 from tools.discover_releases import (
@@ -522,6 +524,30 @@ class DiscoverReleasesTests(unittest.TestCase):
             patch.object(api, "open", return_value=Response()),
             patch("tools.discover_releases.MAX_RESPONSE_BYTES", 2),
             self.assertRaisesRegex(RuntimeError, "size limit"),
+        ):
+            api.request("GET", "repos/owner/plugin")
+
+    def test_http_error_includes_github_message_and_rate_limit_headers(self):
+        error = HTTPError(
+            "https://api.github.com/repos/owner/plugin",
+            403,
+            "Forbidden",
+            {
+                "X-RateLimit-Remaining": "0",
+                "X-RateLimit-Reset": "1700000000",
+                "Retry-After": "60",
+                "X-Accepted-GitHub-Permissions": "metadata=read",
+            },
+            io.BytesIO(b'{"message":"API rate limit exceeded"}'),
+        )
+        api = GitHub()
+        with (
+            patch.object(api, "open", side_effect=error),
+            self.assertRaisesRegex(
+                RuntimeError,
+                r"\(HTTP 403\); remaining=0; reset=1700000000; retry-after=60; "
+                r"accepted-permissions=metadata=read; message=API rate limit exceeded",
+            ),
         ):
             api.request("GET", "repos/owner/plugin")
 
