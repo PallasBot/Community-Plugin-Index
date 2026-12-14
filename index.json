@@ -161,6 +161,16 @@
         "终末地"
       ],
       "min_pallas_version": "4.4.2"
+    },
+    {
+      "id": "media_link_parser",
+      "name": "媒体链接解析",
+      "description": "群聊与私聊自动解析受支持的社交媒体分享链接，发送信息卡片与媒体。",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-ParseHub.git",
+      "ref": "main",
+      "version": "0.1.0",
+      "author": "TogetsuDo",
+      "min_pallas_version": "4.0.0"
     }
   ]
 }
