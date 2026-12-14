@@ -30,6 +30,12 @@
       "tag": "v0.1.9",
       "version": "0.1.9"
     },
+    "media_link_parser": {
+      "commit": "002f330e304a2fcd782f8c674627ea110de4b7be",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-ParseHub",
+      "tag": "v0.1.1",
+      "version": "0.1.1"
+    },
     "memes": {
       "commit": "22f5c04fc9827f1bd54d3b1632ca4b769357fda8",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes",
