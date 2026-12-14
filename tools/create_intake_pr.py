@@ -22,7 +22,9 @@ from tools.process_intake_issue import (
 MAIN_BRANCH = "main"
 SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 ISSUE_NUMBER_RE = re.compile(r"[1-9][0-9]{0,8}\Z")
-PR_URL_RE = re.compile(rf"https://github\.com/{re.escape(CENTRAL)}/pull/[1-9][0-9]*\Z")
+PR_URL_RE = re.compile(
+    rf"https://github\.com/(?ai:{re.escape(CENTRAL)})/pull/[1-9][0-9]*\Z"
+)
 
 
 class NotFound(RuntimeError):

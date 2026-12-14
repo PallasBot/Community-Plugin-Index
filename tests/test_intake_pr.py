@@ -1,12 +1,15 @@
 import base64
 import json
 import unittest
+from datetime import UTC, datetime
+from unittest.mock import patch
 
 from tools.create_intake_pr import (
     CENTRAL,
     NotFound,
     build_candidate,
     create_candidate_pr,
+    create_draft_pr,
     parse_issue_number,
     validate_runtime_context,
 )
@@ -86,9 +89,10 @@ def contents(value):
 
 
 class API:
-    def __init__(self, current_issue=None, existing_pulls=None):
+    def __init__(self, current_issue=None, existing_pulls=None, pull_url=None):
         self.current_issue = current_issue or issue()
         self.existing_pulls = existing_pulls or []
+        self.pull_url = pull_url or f"https://github.com/{CENTRAL}/pull/123"
         self.calls = []
         self.issue_reads = 0
         self.branch_exists = False
@@ -124,7 +128,7 @@ class API:
             return {}
         if method == "POST" and path == f"repos/{CENTRAL}/pulls":
             return {
-                "html_url": f"https://github.com/{CENTRAL}/pull/123",
+                "html_url": self.pull_url,
                 "head": {"ref": "intake/issue-17"},
                 "base": {"ref": "main"},
                 "draft": True,
@@ -227,6 +231,23 @@ class RetryAPI(API):
 
 
 class IntakePRTests(unittest.TestCase):
+    def test_candidate_pr_url_allows_repository_case_variation_only(self):
+        url = "https://github.com/pallasbot/Community-Plugin-Index/pull/123"
+        self.assertEqual(
+            create_draft_pr(API(pull_url=url), 17, "intake/issue-17"), url
+        )
+
+        for invalid_url in (
+            "https://github.com.evil/PallasBot/community-plugin-index/pull/123",
+            "https://github.com/PallasBot/another-repo/pull/123",
+            "https://github.com/PallaſBot/community-plugin-index/pull/123",
+            "https://github.com/PallasBot/community-plugin-index/issues/123",
+            "https://github.com/PallasBot/community-plugin-index/pull/0",
+            "https://github.com/PallasBot/community-plugin-index/pull/123?x=1",
+        ):
+            with self.subTest(url=invalid_url), self.assertRaises(ValueError):
+                create_draft_pr(API(pull_url=invalid_url), 17, "intake/issue-17")
+
     def test_issue_number_and_runtime_identity_are_strict(self):
         self.assertEqual(parse_issue_number("17"), 17)
         for value in ("0", "-1", "17;echo bad", "17/../../pulls", " 17", "1e2"):
@@ -256,7 +277,9 @@ class IntakePRTests(unittest.TestCase):
                 validate_runtime_context(bad_context)
 
     def test_local_candidate_contains_only_validated_entry_and_index_file(self):
-        candidate = build_candidate(index_data(), issue(), 17)
+        with patch("tools.create_intake_pr.datetime") as datetime_mock:
+            datetime_mock.now.return_value = datetime(2026, 12, 13, tzinfo=UTC)
+            candidate = build_candidate(index_data(), issue(), 17)
         self.assertEqual(candidate["updated_at"], "2026-12-13")
         self.assertEqual(len(candidate["plugins"]), 2)
         self.assertEqual(
