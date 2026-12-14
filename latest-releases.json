@@ -41,6 +41,12 @@
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Prts",
       "tag": "v0.1.2",
       "version": "0.1.2"
+    },
+    "skland": {
+      "commit": "6911e03b64bb02a7ef878534633370975f48ae6d",
+      "repository": "https://github.com/PallasBot/pallas-plugin-skland",
+      "tag": "v0.7.14",
+      "version": "0.7.14"
     }
   },
   "schema_version": 2
