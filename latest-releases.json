@@ -37,10 +37,10 @@
       "version": "0.1.1"
     },
     "memes": {
-      "commit": "22f5c04fc9827f1bd54d3b1632ca4b769357fda8",
+      "commit": "464b70383fb3c0320678fe78b2dea08aed547f75",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes",
-      "tag": "v0.2.11",
-      "version": "0.2.11"
+      "tag": "v0.3.0",
+      "version": "0.3.0"
     },
     "prts_corpus": {
       "commit": "8ec9153e67aa1815d79135863ab3516c8860b1b7",
