@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        提交后会进行格式预检，不会自动批准、下载或运行插件。维护者审核后可触发候选索引 PR。
-        已收录插件的版本快照尚未接入 Bot；在消费端启用前，作者仍需按当前流程提交版本索引 PR。
+        提交后会进行格式预检，不会自动批准、下载或运行插件。维护者审核后可触发候选索引 PR；提交本表即可，无需自行修改 index.json 或提交 PR。
+        已收录插件发布新版本后，索引会按 annotated vX.Y.Z tag 的版本快照更新展示版本，无需手动提索引 PR；快照未覆盖或未通过时，再由维护者手工更新索引回退版本。
   - type: input
     id: repository
     attributes:
