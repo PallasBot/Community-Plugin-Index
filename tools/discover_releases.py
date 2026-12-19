@@ -704,6 +704,13 @@ def discover_releases(
             else "no release record published"
         )
 
+        # ponytail: 暂停该插件版本发现；静态版本声明修复后移除此分支。
+        if plugin_id == "song_challenge":
+            if previous_release is not None:
+                current[plugin_id] = previous_release
+            issues.append(f"warning: {plugin_id}: discovery temporarily skipped; {retained_message}")
+            continue
+
         try:
             canonical_repository = verify_public_repo(api, repo)
         except NotFound:

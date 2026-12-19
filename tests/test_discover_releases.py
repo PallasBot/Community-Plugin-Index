@@ -257,6 +257,23 @@ class TagAPI:
 
 
 class DiscoverReleasesTests(unittest.TestCase):
+    def test_temporarily_skipped_plugin_retains_only_matching_previous_record(self):
+        index = plugin_index()
+        index["plugins"][0]["id"] = "song_challenge"
+        previous = published()
+        previous["plugins"]["song_challenge"] = previous["plugins"].pop("sample")
+        api = API()
+
+        result, issues = discover_releases(index, previous, api)
+
+        self.assertEqual(result, previous)
+        self.assertFalse(api.calls)
+        self.assertTrue(any("warning: song_challenge:" in issue for issue in issues))
+
+        index["plugins"][0]["repository"] = "https://github.com/other/plugin"
+        result, _ = discover_releases(index, previous, API())
+        self.assertEqual(result["plugins"], {})
+
     def test_signed_tag_and_static_metadata_are_discovered_without_release_api(self):
         api = TagAPI()
         result, issues = discover_releases(plugin_index(), None, api)
