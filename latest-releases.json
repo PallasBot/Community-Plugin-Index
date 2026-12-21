@@ -13,10 +13,10 @@
       "version": "0.1.20"
     },
     "bull_rush": {
-      "commit": "a634be98de3b00bed065e01a1f613a2933eca82e",
+      "commit": "683ee1d93a37170f5373188d8fb3ee59227f0324",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Bull-Rush",
-      "tag": "v0.4.1",
-      "version": "0.4.1"
+      "tag": "v0.4.2",
+      "version": "0.4.2"
     },
     "git_watch": {
       "commit": "eb9de6877cf8c37c1cfc1543a25b86e0e1b0764f",
