@@ -1,10 +1,10 @@
 {
   "plugins": {
     "afdian": {
-      "commit": "59cdf0ac80355378dd709a35d7044e2158ecfbcc",
+      "commit": "184c053790c56ae24ad9d9400c3f71d52c728fe2",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Afdian",
-      "tag": "v0.1.16",
-      "version": "0.1.16"
+      "tag": "v0.1.17",
+      "version": "0.1.17"
     },
     "bilibili_dynamic": {
       "commit": "b98fd00c40c9d5b086e5a9375707f6746c5ab8f6",
@@ -13,10 +13,10 @@
       "version": "0.1.20"
     },
     "bull_rush": {
-      "commit": "683ee1d93a37170f5373188d8fb3ee59227f0324",
+      "commit": "c134e99a367915237e4bd56c5518da0cc27cd0ee",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Bull-Rush",
-      "tag": "v0.4.2",
-      "version": "0.4.2"
+      "tag": "v0.4.3",
+      "version": "0.4.3"
     },
     "git_watch": {
       "commit": "eb9de6877cf8c37c1cfc1543a25b86e0e1b0764f",
@@ -25,22 +25,22 @@
       "version": "0.1.5"
     },
     "interact": {
-      "commit": "7bf0121bd142ee0096877ff5eb277b007ccc14c6",
+      "commit": "b11af86465785dd5d682065bae3547f6738116bd",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Interact",
-      "tag": "v0.1.10",
-      "version": "0.1.10"
+      "tag": "v0.1.11",
+      "version": "0.1.11"
     },
     "media_link_parser": {
-      "commit": "0d03dc155da2e4d0bf9a2925b7b2b17003a532dc",
+      "commit": "0739790c69936a2010232546012826a8cb9353d9",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-ParseHub",
-      "tag": "v0.2.0",
-      "version": "0.2.0"
+      "tag": "v0.2.1",
+      "version": "0.2.1"
     },
     "memes": {
-      "commit": "464b70383fb3c0320678fe78b2dea08aed547f75",
+      "commit": "4b3c1405e63e43f1d598f733ab5b0bca46eab263",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Memes",
-      "tag": "v0.3.0",
-      "version": "0.3.0"
+      "tag": "v0.3.1",
+      "version": "0.3.1"
     },
     "prts_corpus": {
       "commit": "fe58730ec6448fde50da4ec3bb2758548797bf41",
@@ -49,10 +49,10 @@
       "version": "0.1.3"
     },
     "skland": {
-      "commit": "b3738c7c5c85aa31304dcdd0c7b3890f37c71c21",
+      "commit": "bb152f22dce71ecd7a257d27cd9869ee082aa897",
       "repository": "https://github.com/PallasBot/pallas-plugin-skland",
-      "tag": "v0.7.15",
-      "version": "0.7.15"
+      "tag": "v0.7.16",
+      "version": "0.7.16"
     }
   },
   "schema_version": 2
