@@ -31,10 +31,10 @@
       "version": "0.1.11"
     },
     "media_link_parser": {
-      "commit": "8a02ee8fda25b9dc1c4ca67154c705b9d1e318b7",
+      "commit": "01a9cd50366b20758cc65604c75986086f2dcf23",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-ParseHub",
-      "tag": "v0.3.0",
-      "version": "0.3.0"
+      "tag": "v0.3.1",
+      "version": "0.3.1"
     },
     "memes": {
       "commit": "4b3c1405e63e43f1d598f733ab5b0bca46eab263",
