@@ -7,10 +7,10 @@
       "version": "0.1.17"
     },
     "bilibili_dynamic": {
-      "commit": "b98fd00c40c9d5b086e5a9375707f6746c5ab8f6",
+      "commit": "e2f328cfaa9b42de0cfd07d9b48f718d33801833",
       "repository": "https://github.com/Blackish-Red/pallas-plugin-bilibili",
-      "tag": "v0.1.20",
-      "version": "0.1.20"
+      "tag": "v0.1.21",
+      "version": "0.1.21"
     },
     "bull_rush": {
       "commit": "c134e99a367915237e4bd56c5518da0cc27cd0ee",
