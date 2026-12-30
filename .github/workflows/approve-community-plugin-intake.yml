@@ -26,7 +26,7 @@ jobs:
     environment: community-plugin-intake-approval
     permissions:
       contents: write
-      issues: read
+      issues: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v4

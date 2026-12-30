@@ -391,6 +391,7 @@ def create_draft_pr(api: GitHub, number: int, branch: str) -> str:
             "base": MAIN_BRANCH,
             "body": (
                 f"此草稿 PR 由人工批准的社区插件收录 Issue #{number} 生成。\n\n"
+                f"Closes #{number}\n\n"
                 f"Related issue: https://github.com/{CENTRAL}/issues/{number}"
             ),
             "draft": True,
@@ -412,6 +413,19 @@ def create_draft_pr(api: GitHub, number: int, branch: str) -> str:
     return url
 
 
+def comment_on_issue(api: GitHub, number: int, pull_url: str) -> None:
+    api.request(
+        "POST",
+        f"repos/{CENTRAL}/issues/{number}/comments",
+        {
+            "body": (
+                f"已生成收录候选 PR：{pull_url}\n\n"
+                "请维护者完成审核后合并。合并后该申请 Issue 会自动关闭。"
+            )
+        },
+    )
+
+
 def create_candidate_pr(api: GitHub, issue_number: int, expected_main_sha: str) -> str:
     number = parse_issue_number(issue_number)
     candidate, branch = prepare_candidate(api, number, expected_main_sha)
@@ -427,7 +441,15 @@ def create_candidate_pr(api: GitHub, issue_number: int, expected_main_sha: str) 
     else:
         verify_existing_candidate_branch(api, branch, candidate, expected_main_sha)
     require_main(api, expected_main_sha)
-    return create_draft_pr(api, number, branch)
+    pull_url = create_draft_pr(api, number, branch)
+    try:
+        comment_on_issue(api, number, pull_url)
+    except (NotFound, RuntimeError) as exc:
+        print(
+            f"create_intake_pr: 候选 PR 已创建，但 Issue 状态评论未写入：{exc}",
+            file=sys.stderr,
+        )
+    return pull_url
 
 
 def main() -> int:

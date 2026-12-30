@@ -54,7 +54,7 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn("vars.COMMUNITY_PLUGIN_INTAKE_ENABLED == 'true'", workflow)
         self.assertIn("environment: community-plugin-intake-approval", workflow)
         self.assertIn("contents: write", workflow)
-        self.assertIn("issues: read", workflow)
+        self.assertIn("issues: write", workflow)
         self.assertIn("pull-requests: write", workflow)
         self.assertIn("ref: ${{ github.sha }}", workflow)
         self.assertIn("persist-credentials: false", workflow)

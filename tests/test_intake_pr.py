@@ -133,6 +133,8 @@ class API:
                 "base": {"ref": "main"},
                 "draft": True,
             }
+        if method == "POST" and path == f"repos/{CENTRAL}/issues/17/comments":
+            return {"html_url": f"https://github.com/{CENTRAL}/issues/17#issuecomment-1"}
         raise AssertionError((method, path, data))
 
 
@@ -357,6 +359,13 @@ class IntakePRTests(unittest.TestCase):
         self.assertEqual(pull["base"], "main")
         self.assertEqual(pull["head"], "intake/issue-17")
         self.assertTrue(pull["draft"])
+        self.assertIn("Closes #17", pull["body"])
+        comment = next(
+            data
+            for method, path, data in api.calls
+            if method == "POST" and path.endswith("/issues/17/comments")
+        )
+        self.assertIn("已生成收录候选 PR", comment["body"])
         self.assertNotIn("merge", [path.rsplit("/", 1)[-1] for _, path, _ in api.calls])
         self.assertTrue(
             all(path.startswith(f"repos/{CENTRAL}/") for _, path, _ in api.calls)
