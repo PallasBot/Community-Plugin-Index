@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-30",
   "description": "Pallas-Bot 社区插件策展索引。提交收录申请后由维护者审核。",
   "plugins": [
     {
@@ -178,6 +178,16 @@
         "媒体",
         "工具"
       ],
+      "min_pallas_version": "4.0.0"
+    },
+    {
+      "id": "arcana",
+      "name": "塔罗牌",
+      "description": "每天抽一张大阿卡纳牌，查看正位与逆位解读。",
+      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Arcana.git",
+      "ref": "main",
+      "version": "0.1.0",
+      "author": "mxcoras",
       "min_pallas_version": "4.0.0"
     }
   ]
