@@ -42,12 +42,6 @@
       "tag": "v0.3.1",
       "version": "0.3.1"
     },
-    "prts_corpus": {
-      "commit": "fe58730ec6448fde50da4ec3bb2758548797bf41",
-      "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Prts",
-      "tag": "v0.1.3",
-      "version": "0.1.3"
-    },
     "skland": {
       "commit": "bb152f22dce71ecd7a257d27cd9869ee082aa897",
       "repository": "https://github.com/PallasBot/pallas-plugin-skland",
