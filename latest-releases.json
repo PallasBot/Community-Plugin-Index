@@ -1,16 +1,16 @@
 {
   "plugins": {
     "afdian": {
-      "commit": "184c053790c56ae24ad9d9400c3f71d52c728fe2",
+      "commit": "40bda0e9c7bb30994affb3118bab7c4298d44778",
       "repository": "https://github.com/TogetsuDo/Pallas-Plugin-Afdian",
-      "tag": "v0.1.17",
-      "version": "0.1.17"
+      "tag": "v0.1.18",
+      "version": "0.1.18"
     },
     "bilibili_dynamic": {
-      "commit": "e2f328cfaa9b42de0cfd07d9b48f718d33801833",
+      "commit": "215cb33d09f2122f1120422d74e4c420df7017c8",
       "repository": "https://github.com/Blackish-Red/pallas-plugin-bilibili",
-      "tag": "v0.1.21",
-      "version": "0.1.21"
+      "tag": "v0.1.22",
+      "version": "0.1.22"
     },
     "bull_rush": {
       "commit": "c134e99a367915237e4bd56c5518da0cc27cd0ee",
